@@ -1,0 +1,38 @@
+
+<div class="flex gap-6 h-full overflow-x-auto p-1">
+  @for (column of columns; track column.status) {
+    <div class="flex-shrink-0 w-80 bg-gray-100 dark:bg-gray-700/50 rounded-xl p-3 flex flex-col"
+         (dragover)="onDragOver($event, column.status)"
+         (dragleave)="onDragLeave()"
+         (drop)="onDrop($event, column.status)"
+         [class.bg-indigo-100]="draggedOverColumn() === column.status"
+         [class.dark:bg-indigo-900/50]="draggedOverColumn() === column.status">
+      
+      <div class="flex justify-between items-center mb-4 px-2">
+        <h3 class="font-bold text-lg text-gray-800 dark:text-gray-200">{{ column.title }}</h3>
+        <span class="text-sm font-semibold text-gray-500 dark:text-gray-400 bg-gray-200 dark:bg-gray-800 px-2 py-1 rounded-full">{{ tasksByStatus()[column.status].length }}</span>
+      </div>
+      
+      <div class="space-y-3 overflow-y-auto flex-grow">
+        @for (task of tasksByStatus()[column.status]; track task.id) {
+          <div class="bg-white dark:bg-gray-800 rounded-lg p-4 shadow-md cursor-grab transition-shadow hover:shadow-xl" 
+               draggable="true" 
+               (dragstart)="onDragStart($event, task.id)">
+            <p class="font-semibold text-gray-900 dark:text-white">{{ task.title }}</p>
+            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">{{ task.project?.name }}</p>
+            @if (task.assignee) {
+              <div class="flex items-center mt-3 pt-3 border-t border-gray-200 dark:border-gray-700">
+                <img class="h-6 w-6 rounded-full" [src]="task.assignee.avatarUrl" [alt]="task.assignee.name" [title]="task.assignee.name">
+                <span class="text-xs text-gray-600 dark:text-gray-300 ml-2">{{ task.assignee.name }}</span>
+              </div>
+            }
+          </div>
+        } @empty {
+          <div class="text-center text-gray-500 py-10 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg">
+            <p>Drop tasks here</p>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>

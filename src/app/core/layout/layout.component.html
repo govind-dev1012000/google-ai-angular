@@ -1,0 +1,83 @@
+
+<div class="flex h-screen bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-200">
+  <!-- Sidebar -->
+  <aside 
+    class="flex flex-col items-center bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-400 shadow-lg transition-all duration-300 ease-in-out"
+    [class.w-64]="sidebarOpen()"
+    [class.w-20]="!sidebarOpen()">
+    
+    <div class="h-16 flex items-center w-full" 
+        [class.justify-center]="!sidebarOpen()" 
+        [class.px-6]="sidebarOpen()">
+      <svg class="w-8 h-8 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"></path></svg>
+      @if (sidebarOpen()) {
+        <span class="ml-3 text-lg font-bold text-gray-800 dark:text-white">ProjectFlow</span>
+      }
+    </div>
+
+    <nav class="flex flex-col mt-8 space-y-2 w-full px-2">
+      <a routerLink="/dashboard" routerLinkActive="bg-indigo-500 text-white" [routerLinkActiveOptions]="{exact: true}"
+         class="flex items-center p-3 rounded-lg hover:bg-indigo-500 hover:text-white transition-colors duration-200"
+         [class.justify-center]="!sidebarOpen()">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+        @if (sidebarOpen()) { <span class="ml-4">Dashboard</span> }
+      </a>
+
+      <a routerLink="/projects" routerLinkActive="bg-indigo-500 text-white"
+         class="flex items-center p-3 rounded-lg hover:bg-indigo-500 hover:text-white transition-colors duration-200"
+         [class.justify-center]="!sidebarOpen()">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path></svg>
+        @if (sidebarOpen()) { <span class="ml-4">Projects</span> }
+      </a>
+
+      <a routerLink="/tasks" routerLinkActive="bg-indigo-500 text-white"
+         class="flex items-center p-3 rounded-lg hover:bg-indigo-500 hover:text-white transition-colors duration-200"
+         [class.justify-center]="!sidebarOpen()">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+        @if (sidebarOpen()) { <span class="ml-4">Tasks</span> }
+      </a>
+
+      @if (isUsersLinkVisible()) {
+        <a routerLink="/users" routerLinkActive="bg-indigo-500 text-white"
+           class="flex items-center p-3 rounded-lg hover:bg-indigo-500 hover:text-white transition-colors duration-200"
+           [class.justify-center]="!sidebarOpen()">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M15 21a6 6 0 00-9-5.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-3-5.197m0 0A5.995 5.995 0 006 12.75a5.995 5.995 0 003 5.197"></path></svg>
+          @if (sidebarOpen()) { <span class="ml-4">Users</span> }
+        </a>
+      }
+    </nav>
+
+    <div class="mt-auto p-4 w-full">
+      @if (currentUser(); as user) {
+        <div class="flex items-center" [class.flex-col]="!sidebarOpen()" [class.space-x-4]="sidebarOpen()" [class.space-y-4]="!sidebarOpen()">
+          <img class="h-10 w-10 rounded-full" [src]="user.avatarUrl" alt="User Avatar">
+          @if (sidebarOpen()) {
+            <div class="flex-1 min-w-0">
+              <p class="text-sm font-medium text-gray-900 dark:text-white truncate">{{ user.name }}</p>
+              <p class="text-sm text-gray-500 dark:text-gray-400 truncate">{{ user.email }}</p>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </aside>
+
+  <!-- Main content -->
+  <div class="flex-1 flex flex-col overflow-hidden">
+    <!-- Header -->
+    <header class="flex justify-between items-center p-4 bg-white dark:bg-gray-800 border-b dark:border-gray-700 shadow-md">
+      <button (click)="toggleSidebar()" class="p-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+      </button>
+      <button (click)="logout()" class="flex items-center px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors duration-200">
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+        Logout
+      </button>
+    </header>
+    
+    <!-- Content area -->
+    <main class="flex-1 overflow-x-hidden overflow-y-auto p-6 md:p-8">
+      <router-outlet />
+    </main>
+  </div>
+</div>

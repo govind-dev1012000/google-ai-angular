@@ -1,0 +1,91 @@
+
+@if (currentUser(); as user) {
+  <h1 class="text-3xl font-bold text-gray-800 dark:text-white">Welcome back, {{ user.name }}!</h1>
+  <p class="text-gray-600 dark:text-gray-400 mt-1">Here's a summary of your projects.</p>
+}
+
+<!-- Stats Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-6">
+  <!-- Total Projects -->
+  <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg flex items-center space-x-4">
+    <div class="bg-indigo-100 dark:bg-indigo-500/20 p-3 rounded-full">
+      <svg class="w-7 h-7 text-indigo-500 dark:text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path></svg>
+    </div>
+    <div>
+      <p class="text-gray-500 dark:text-gray-400 text-sm font-medium">Total Projects</p>
+      <p class="text-2xl font-bold text-gray-800 dark:text-white">{{ totalProjects() }}</p>
+    </div>
+  </div>
+  <!-- Tasks To Do -->
+  <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg flex items-center space-x-4">
+    <div class="bg-red-100 dark:bg-red-500/20 p-3 rounded-full">
+      <svg class="w-7 h-7 text-red-500 dark:text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+    </div>
+    <div>
+      <p class="text-gray-500 dark:text-gray-400 text-sm font-medium">To Do</p>
+      <p class="text-2xl font-bold text-gray-800 dark:text-white">{{ tasksTodo() }}</p>
+    </div>
+  </div>
+  <!-- Tasks In Progress -->
+  <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg flex items-center space-x-4">
+    <div class="bg-yellow-100 dark:bg-yellow-500/20 p-3 rounded-full">
+      <svg class="w-7 h-7 text-yellow-500 dark:text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h5M20 20v-5h-5"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 9a9 9 0 0114.22-5.33l1.78 1.78M20 15a9 9 0 01-14.22 5.33l-1.78-1.78"></path></svg>
+    </div>
+    <div>
+      <p class="text-gray-500 dark:text-gray-400 text-sm font-medium">In Progress</p>
+      <p class="text-2xl font-bold text-gray-800 dark:text-white">{{ tasksInProgress() }}</p>
+    </div>
+  </div>
+  <!-- Tasks Completed -->
+  <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg flex items-center space-x-4">
+    <div class="bg-green-100 dark:bg-green-500/20 p-3 rounded-full">
+      <svg class="w-7 h-7 text-green-500 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+    </div>
+    <div>
+      <p class="text-gray-500 dark:text-gray-400 text-sm font-medium">Completed</p>
+      <p class="text-2xl font-bold text-gray-800 dark:text-white">{{ tasksDone() }}</p>
+    </div>
+  </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-8">
+  <!-- My Tasks -->
+  <div class="lg:col-span-2 bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg">
+    <h2 class="text-xl font-bold text-gray-800 dark:text-white mb-4">My Open Tasks</h2>
+    <div class="space-y-4">
+      @for (task of myOpenTasks(); track task.id) {
+        <div class="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
+          <div>
+            <p class="font-semibold text-gray-800 dark:text-white">{{ task.title }}</p>
+            <p class="text-sm text-gray-500 dark:text-gray-400">{{ task.projectName }}</p>
+          </div>
+          @if (task.status === 'IN_PROGRESS') {
+            <span class="px-2 py-1 text-xs font-semibold text-yellow-800 bg-yellow-200 dark:bg-yellow-500/30 dark:text-yellow-300 rounded-full">In Progress</span>
+          } @else {
+            <span class="px-2 py-1 text-xs font-semibold text-red-800 bg-red-200 dark:bg-red-500/30 dark:text-red-300 rounded-full">To Do</span>
+          }
+        </div>
+      } @empty {
+        <p class="text-center text-gray-500 dark:text-gray-400 py-4">You have no open tasks. Great job!</p>
+      }
+    </div>
+  </div>
+
+  <!-- Recent Activity -->
+  <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg">
+    <h2 class="text-xl font-bold text-gray-800 dark:text-white mb-4">Recent Activity</h2>
+    <ul class="space-y-4">
+      @for (activity of recentActivities(); track $index) {
+        <li class="flex items-start space-x-3">
+          <img class="h-9 w-9 rounded-full" [src]="activity.userAvatar" alt="">
+          <div class="flex-1">
+            <p class="text-sm text-gray-800 dark:text-gray-200">
+              <span class="font-bold">{{ activity.userName }}</span> updated <span class="font-semibold">{{ activity.taskTitle }}</span>
+            </p>
+            <p class="text-xs text-gray-500 dark:text-gray-400">in {{ activity.projectName }}</p>
+          </div>
+        </li>
+      }
+    </ul>
+  </div>
+</div>
